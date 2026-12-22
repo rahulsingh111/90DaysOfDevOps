@@ -359,23 +359,7 @@ ansible-playbook site.yml --skip-tags common
 3. Check `docker ps` on the server -- is the container running with the correct port mapping?
 
 ---
-
-### Task 7: Bonus -- Deploy a Different App and Re-Run
-Change the Docker image to something else. Update `group_vars/all.yml` or pass extra vars:
-
-```bash
-ansible-playbook site.yml --tags docker \
-  -e "docker_app_image=httpd docker_app_tag=latest docker_app_name=apache-app"
-```
-
-The old container should be replaced with the new one. Nginx still proxies traffic -- no config change needed.
-
-Now run the full playbook one more time:
-```bash
-ansible-playbook site.yml
-```
-
-The output should show mostly `ok` with zero or minimal `changed`. This proves your entire setup is **idempotent**.
+vi 
 
 **Reflect and document:**
 1. How many total tasks ran?
